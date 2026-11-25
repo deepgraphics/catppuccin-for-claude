@@ -1,6 +1,6 @@
 ---
 name: catppuccin-init
-description: Re-initialize the Catppuccin desktop theme in the current session when the colours are off, and clean up old copies in ~/.claude/dev-mods. Use when the user says the theme/colours are gone, or types /catppuccin-init.
+description: Re-initialize the Catppuccin desktop theme in the current session when the colors are off, and clean up old copies in ~/.claude/dev-mods. Use when the user says the theme/colors are gone, or types /catppuccin-init.
 ---
 
 Source of truth: `/Users/deep/Developer/catppuccin-for-claude` (the mod). Never edit it here.
@@ -18,10 +18,10 @@ Steps:
    S=<SESSION-ID>; D=~/.claude/dev-mods/$S/catppuccin; R=/Users/deep/Developer/catppuccin-for-claude
    mkdir -p "$D/.claude-plugin"; cp "$R/.claude-plugin/plugin.json" "$D/.claude-plugin/"; cp -R "$R/hooks" "$D/"; cp "$R/LICENSE" "$D/"
    ```
-   End the turn: "Mod copied; colours should come on when this turn ends." Ask the user to confirm. NEVER delete the `<SESSION-ID>` folder itself, only its `catppuccin` subfolder: after a whole-folder delete, a recreated folder is not loaded again in that session (tested, 4 failures). Never delete the copy afterwards: unloading a live mod clears the colours.
+   End the turn: "Mod copied; colors should come on when this turn ends." Ask the user to confirm. NEVER delete the `<SESSION-ID>` folder itself, only its `catppuccin` subfolder: after a whole-folder delete, a recreated folder is not loaded again in that session (tested, 4 failures). Never delete the copy afterwards: unloading a live mod clears the colors.
 
-   Then ask the user: "Are the colours on?" If NO, go to step 5. If YES, tell them: "The copy in `dev-mods` must stay until you have quit and relaunched the app once with the colours on. Deleting it before that resets this session to default (seen 2026-11-25: cleanup from another session reset the session whose copy it deleted). Do not archive this session either. After the relaunch, open a different session and type `/catppuccin-confirm` there. That step is mandatory: it confirms the colours are on permanently and removes the temp copies." Do not delete the copy now. This restart comes after the colours are on; never suggest a restart to make them come on (step 5).
+   Then ask the user: "Are the colors on?" If NO, go to step 5. If YES, tell them: "The copy in `dev-mods` must stay until you have quit and relaunched the app once with the colors on. Deleting it before that resets this session to default (seen 2026-11-25: cleanup from another session reset the session whose copy it deleted). Do not archive this session either. After the relaunch, open a different session and type `/catppuccin-confirm` there. That step is mandatory: it confirms the colors are on permanently and removes the temp copies." Do not delete the copy now. This restart comes after the colors are on; never suggest a restart to make them come on (step 5).
 
-5. **The load itself is in-session only.** Never suggest restarting to make the colours come on: a restart loads the copy by a different mechanism and tests nothing. If the colours stay default, say it failed, and report what you saw (is there a `.claude-plugin/types/` folder in the copy? it means the engine loaded it; the `bootPlaceholderColors` value in `~/Library/Application Support/Claude/config.json`).
+5. **The load itself is in-session only.** Never suggest restarting to make the colors come on: a restart loads the copy by a different mechanism and tests nothing. If the colors stay default, say it failed, and report what you saw (is there a `.claude-plugin/types/` folder in the copy? it means the engine loaded it; the `bootPlaceholderColors` value in `~/Library/Application Support/Claude/config.json`).
 
-Tested twice on 2026-11-25 (see NOTES.md), after "Remove colors": delete the `catppuccin` subfolder in one turn, copy it back in the next turn, colours on. By design one copy stays, in the current session's folder; step 2 removes every other session's copy, so at most one `dev-mods` folder exists.
+Tested twice on 2026-11-25 (see NOTES.md), after "Remove colors": delete the `catppuccin` subfolder in one turn, copy it back in the next turn, colors on. By design one copy stays, in the current session's folder; step 2 removes every other session's copy, so at most one `dev-mods` folder exists.

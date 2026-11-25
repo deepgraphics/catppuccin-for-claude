@@ -5,15 +5,15 @@
   "userConfig": {
     "dark": {
       "type": "string",
-      "title": "Dark flavour",
-      "description": "Which Catppuccin flavour to use in dark mode.",
+      "title": "Dark flavor",
+      "description": "Which Catppuccin flavor to use in dark mode.",
       "default": "mocha",
       "options": ["mocha", "macchiato", "frappe"]
     },
     "accent": {
       "type": "string",
-      "title": "Accent colour",
-      "description": "The accent colour, used for links, highlights and code keywords.",
+      "title": "Accent color",
+      "description": "The accent color, used for links, highlights and code keywords.",
       "default": "mauve",
       "options": ["rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach", "yellow", "green", "teal", "sky", "sapphire", "blue", "lavender"]
     }

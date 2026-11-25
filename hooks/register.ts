@@ -3,9 +3,9 @@ import type { Register, ThemeSetArgs } from 'claude-code'
 import { makeColors } from './make-colors.js'
 
 // Catppuccin: Latte for light mode, Mocha / Macchiato / Frappe for dark mode.
-// Pick the dark flavour and the accent colour in the mod's options.
+// Pick the dark flavor and the accent color in the mod's options.
 
-type Flavour = {
+type Flavor = {
   base: string
   mantle: string
   surface0: string
@@ -19,7 +19,7 @@ type Flavour = {
   peach: string
 }
 
-const LATTE: Flavour = {
+const LATTE: Flavor = {
   base: '#eff1f5', mantle: '#e6e9ef', surface0: '#ccd0da',
   text: '#4c4f69', subtext1: '#5c5f77', subtext0: '#6c6f85',
   red: '#d20f39', green: '#40a02b', yellow: '#df8e1d', peach: '#fe640b',
@@ -30,7 +30,7 @@ const LATTE: Flavour = {
   },
 }
 
-const DARK: Record<string, Flavour> = {
+const DARK: Record<string, Flavor> = {
   mocha: {
     base: '#1e1e2e', mantle: '#181825', surface0: '#313244',
     text: '#cdd6f4', subtext1: '#bac2de', subtext0: '#a6adc8',
@@ -63,7 +63,7 @@ const DARK: Record<string, Flavour> = {
   },
 }
 
-// Blend two six-digit hex colours; t = 0 gives a, t = 1 gives b.
+// Blend two six-digit hex colors; t = 0 gives a, t = 1 gives b.
 const mix = (a: string, b: string, t: number): string => {
   const ch = (hex: string, i: number): number => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16)
   const out = [0, 1, 2].map(i => Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * t))
