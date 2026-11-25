@@ -17,11 +17,12 @@ Set these under `pluginConfigs` in `~/.claude/settings.json`:
 
 ## Turning it on and off
 
-The colours are stored by the desktop app for the whole app, not per session or per folder. The mod sends them once, when a session that has the mod loaded starts.
+The colours only show while the mod is loaded. The mod sends them when it loads, and the app drops them when the mod is unloaded.
 
-- **Remove colors** (in the app's appearance settings) wipes those stored colours everywhere. The whole desktop UI falls back to the default theme, and a restart or a new session does not bring them back.
-- To restore them, load the mod into a session so it sends the colours again. Tested: copying the mod folder into a session's mods folder (`~/.claude/dev-mods/<session id>/catppuccin`) brought the colours back in the desktop app straight away.
-- To stop the mod for good, turn the mod off instead of using Remove colors.
+- **Tested:** copying the mod folder into a session's mods folder (`~/.claude/dev-mods/<session id>/catppuccin`) loads it and the colours appear straight away. Deleting that copy unloads it and the colours vanish.
+- **Remove colors** (in the app's appearance settings) clears the colours for the whole desktop app. A restart or a plain new session does not bring them back, so load the mod again as above.
+- To stop the mod for good, remove or turn off the mod instead of using Remove colors.
+- Not tested: whether a mod loaded for one session keeps its colours in other sessions, and how a permanent install (via a marketplace) behaves.
 
 ## Install
 
