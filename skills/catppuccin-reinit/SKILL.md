@@ -18,7 +18,7 @@ Steps:
    S=<SESSION-ID>; D=~/.claude/dev-mods/$S/catppuccin; R=/Users/deep/Developer/catppuccin-for-claude
    mkdir -p "$D/.claude-plugin"; cp "$R/.claude-plugin/plugin.json" "$D/.claude-plugin/"; cp -R "$R/hooks" "$D/"; cp "$R/LICENSE" "$D/"
    ```
-   Then load the `plugin-authoring` skill with the Skill tool (a no-op if already loaded; it starts the watch in a fresh session). Never delete the whole `<SESSION-ID>` folder, only its `catppuccin` subfolder: deleting the folder kills the engine's watch and later copies are never loaded.
+   Then load the `plugin-authoring` skill with the Skill tool (a no-op if already loaded; it starts the watch in a fresh session). The load can lag one turn: if the colours are still default after this turn, ask the user to send one more message before treating it as failed.
    End the turn with one line: "Mod copied; colours should come on when this turn ends." Ask the user to confirm.
 
 5. **If still default**, report it and check `bootPlaceholderColors` in `~/Library/Application Support/Claude/config.json`.
