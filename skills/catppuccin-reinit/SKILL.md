@@ -11,7 +11,7 @@ Steps:
 
 2. **Clean up old copies.** In `~/.claude/dev-mods/`, delete every folder except `<SESSION-ID>`, but only if it contains nothing besides a `catppuccin` folder. Skip and report any folder with other contents. List what will be deleted in one line, then delete.
 
-3. **Unload, in its own turn.** If `~/.claude/dev-mods/<SESSION-ID>/catppuccin` exists, delete only that subfolder (keep the session folder). Load the `plugin-authoring` skill with the Skill tool, then END THE TURN: "Mod unloaded. Send any message and I'll load it." Stop there.
+3. **Turn 1: start the watch, always.** Load the `plugin-authoring` skill with the Skill tool, even if there is no copy to delete. Without it the engine never watches `dev-mods` and a copy is never loaded (this is what failed in a fresh session). If `~/.claude/dev-mods/<SESSION-ID>/catppuccin` exists, delete only that subfolder (keep the session folder). END THE TURN: "Watch started. Send any message and I'll load the mod." Stop there.
 
 4. **Load, next turn.** Copy in only `.claude-plugin/plugin.json`, `hooks/`, `LICENSE`:
    ```bash
