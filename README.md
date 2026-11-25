@@ -29,6 +29,8 @@ The mod sets the colours once, when it loads into a session (its `session.start`
 
 ## Install
 
-Copy this folder into your mods folder, or load it with `claude --plugin-dir <this folder>`.
+Run `./install.sh` once. It links the `/catppuccin-reinit` skill into `~/.claude/skills`, so you can type `/catppuccin-reinit` in any session to put the colours back (it copies a fresh mod into that session, deletes old `dev-mods` copies, and loads the mod). It needs a restart of the app to show up in new sessions. The skill expects this repo at `~/Developer/catppuccin-for-claude`.
+
+Or copy this folder into your mods folder, or load it with `claude --plugin-dir <this folder>`.
 
 Licensed under MIT (see `LICENSE`). Colours are from the [Catppuccin palette](https://github.com/catppuccin/palette), also MIT (see `LICENSES/catppuccin.txt`).
