@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the /catppuccin-reinit and /catppuccin-cleanup skills by linking them into ~/.claude/skills.
+# Installs the /catppuccin-init and /catppuccin-confirm skills by linking them into ~/.claude/skills.
 # Usage: install.sh   (safe to re-run)
 set -euo pipefail
 REPO="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"

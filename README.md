@@ -1,10 +1,60 @@
-# Catppuccin theme mod for Claude
+# Catppuccin for Claude
 
-A theme mod for the Claude desktop and mobile apps, using the Catppuccin palette. Latte is used in light mode, and Mocha, Macchiato or Frappé in dark mode. The terminal and editors draw no theme.
+Give the Claude desktop app a soft Catppuccin look. You get light colours (Latte) in light mode, and dark colours (Mocha, Macchiato or Frappé) in dark mode.
 
-## Options
+This only changes the Claude desktop app. It doesn't change the Claude Code CLI, your terminal or your editor. Use a CLI theme plugin for those.
 
-Set these under `pluginConfigs` in `~/.claude/settings.json`:
+## How it works
+
+You load the mod once, and the app remembers the colours. They stay through restarts and new sessions.
+
+## Install
+
+1. Put this folder at `~/Developer/catppuccin-for-claude`. The skills look for it there.
+
+   ```bash
+   git clone https://github.com/deepgraphics/catppuccin-for-claude ~/Developer/catppuccin-for-claude
+   ```
+
+2. Run the install script. It adds two skills, `/catppuccin-init` and `/catppuccin-confirm`. You can safely run it again.
+
+   ```bash
+   cd ~/Developer/catppuccin-for-claude && ./install.sh
+   ```
+
+3. Quit the Claude desktop app and open it again, so new sessions can see the skills.
+
+The colours aren't on yet. Follow the steps below to turn them on.
+
+## Turn the colours on
+
+The colours go back to default if you archive the session that loaded them, or if that session's temporary mod copy is deleted before you reopen the app. They also go back to default if you choose "Remove colors" in the app's Appearance settings. If that happens, do the steps below again.
+
+Go in order, and follow each message the skills show you.
+
+**Part 1: load the colours**
+
+1. Start a new session in the Claude desktop app.
+2. Type `/catppuccin-init` and send it.
+3. If the app asks "Turn on the mods Claude writes in this session?", choose yes.
+4. The skill says "Watch started. Send any message and I'll load the mod." Send any message, such as "go".
+5. When Claude finishes replying, the colours switch on. The skill asks "Are the colours on?" Answer yes.
+6. The skill asks you to quit and reopen the app. Quit it completely, then open it again. Don't archive this session.
+
+**Part 2: make them permanent**
+
+7. Start a new session. The colours should already be on.
+8. Type `/catppuccin-confirm` and send it.
+9. The skill asks if you quit and reopened the app and the colours are on. Answer yes.
+10. The skill clears out the temporary copies it lists, then asks "Do the colours stay on?" Answer yes. You're done. Keep the session from Part 1, and don't archive it.
+
+Don't skip Part 2. It's what makes the colours last.
+
+If the colours go back to default at any point, start again from step 1.
+
+## Choose your colours
+
+Want a different dark theme or accent colour? Add this to `~/.claude/settings.json`:
 
 ```json
 "pluginConfigs": {
@@ -12,28 +62,20 @@ Set these under `pluginConfigs` in `~/.claude/settings.json`:
 }
 ```
 
-- `dark`: `mocha` (default), `macchiato` or `frappe`.
-- `accent`: `rosewater`, `flamingo`, `pink`, `mauve` (default), `red`, `maroon`, `peach`, `yellow`, `green`, `teal`, `sky`, `sapphire`, `blue` or `lavender`.
+- `dark`: `mocha` (the default), `macchiato` or `frappe`.
+- `accent`: `rosewater`, `flamingo`, `pink`, `mauve` (the default), `red`, `maroon`, `peach`, `yellow`, `green`, `teal`, `sky`, `sapphire`, `blue` or `lavender`.
 
-## Turning it on and off
+The mod reads these only when it loads. After you change them, do "Turn the colours on" again.
 
-The mod sets the colours once, when it loads into a session (its `session.start` hook). The app then stores the palette itself, in its own web storage (`~/Library/Application Support/Claude/Local Storage`, key `appearance:mod-palette`), and applies it at every launch. Nothing in this repo restores it.
+## If something goes wrong
 
-- **Load it:** copy the mod folder into a session's mods folder, `~/.claude/dev-mods/<session id>/catppuccin`. It loads, `session.start` runs and the colours appear straight away.
-- **They persist:** the colours survive restarts, archiving the session that loaded the mod, new blank sessions, and deleting the copies from other sessions. After a restart the default colours show for about a second, then the theme returns. Tested.
-- **Other copies can go:** quit and relaunch the app with the colours on, then the copies left by other sessions can be deleted. Run `/catppuccin-cleanup` to do it. Keep this repo to set the colours again.
-- **Remove colors** (in the app's appearance settings) clears the stored colours. They do not come back on a restart or in a new session. Load the mod again as above to bring them back. Probably it deletes the stored key; not confirmed.
-- **Changing options:** `dark` and `accent` are read only when the hook runs, so load the mod again after changing them.
-- **Never delete the current session's copy:** doing so clears the colours, even after a restart (tested). Deleting a different session's copy after a relaunch leaves them on (tested). `/catppuccin-cleanup` skips the current session's copy for this reason; to remove it, run the skill from a different session.
-- **Permanent:** to avoid depending on a session copy, install the mod as a plugin (see Install).
+- **The colours went back to default after the confirm step or after archiving.** You may have archived the session that loaded the colours, or run confirm before reopening the app. Do "Turn the colours on" again.
+- **The colours didn't switch on in step 5.** Restarting won't help. Start a new session and run `/catppuccin-init` again.
 
-## Install
+> **Warning:** don't choose "Remove colors" in the app's Appearance settings. It wipes the colours, and reopening the app won't bring them back. You'd have to do "Turn the colours on" again from step 1.
 
-Run `./install.sh` once. It links two skills into `~/.claude/skills`. Restart the app so new sessions see them. They expect this repo at `~/Developer/catppuccin-for-claude`.
+The test results behind these steps are in `NOTES.md`.
 
-- `/catppuccin-reinit` puts the colours back in the current session. It copies a fresh mod into that session's `dev-mods` folder and loads it.
-- `/catppuccin-cleanup` deletes the temp copies in `dev-mods` left by other sessions. Quit and relaunch the app with the colours on first. It never deletes the current session's copy.
+## License
 
-Or copy this folder into your mods folder, or load it with `claude --plugin-dir <this folder>`.
-
-Licensed under MIT (see `LICENSE`). Colours are from the [Catppuccin palette](https://github.com/catppuccin/palette), also MIT (see `LICENSES/catppuccin.txt`).
+MIT (see `LICENSE`). The colours come from the [Catppuccin palette](https://github.com/catppuccin/palette), also MIT (see `LICENSES/catppuccin.txt`).
