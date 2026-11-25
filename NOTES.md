@@ -25,6 +25,7 @@ To load it into a session, copy `.claude-plugin/` and `hooks/` from this repo (n
 2. Deleting that copy made the colours vanish. Copying it back restored them.
 3. When the copy was deleted, older copies in `fa33340a-…` and `4127ceb9-…` were still on disk and did not hold the theme, so they are not loaded.
 4. The user clicked "+ New", then quit the app. On reopening, the default theme showed for about a second, then the colours appeared, in a new blank session. No new folder was created in `dev-mods` for that session. So the colours came from the earlier session's loaded mod, not a copy of its own.
+5. After a quit and relaunch with the colours on, `/catppuccin-cleanup` deleted another session's copy in `dev-mods`. The colours stayed on in the current session, and stayed on after the user opened the session whose copy had been deleted. So once the app has been relaunched with the colours on, other sessions' copies can be deleted safely. Only the current session's own copy must stay (see 2).
 
 ## Working theory (not yet proven)
 
