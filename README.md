@@ -48,7 +48,7 @@ Go in order, and follow each message the skills show you.
 
 > **Important:** don't skip Part 2. It's what makes the colors last.
 
-> **If the colors reset:** if they go back to default at any point, start again from step 1.
+> **If the colors reset to default:** start again from step 1.
 
 ## Choose your colors
 
