@@ -17,12 +17,14 @@ Set these under `pluginConfigs` in `~/.claude/settings.json`:
 
 ## Turning it on and off
 
-The colours only show while the mod is loaded. The mod sends them when it loads, and the app drops them when the mod is unloaded.
+The mod sets the colours once, when it loads into a session (its `session.start` hook). They show across the whole desktop app, but they belong to the session that loaded the mod and last only while the mod stays loaded.
 
-- **Tested:** copying the mod folder into a session's mods folder (`~/.claude/dev-mods/<session id>/catppuccin`) loads it and the colours appear straight away. Deleting that copy unloads it and the colours vanish.
-- **Remove colors** (in the app's appearance settings) clears the colours for the whole desktop app. A restart or a plain new session does not bring them back, so load the mod again as above.
-- To stop the mod for good, remove or turn off the mod instead of using Remove colors.
-- Not tested: whether a mod loaded for one session keeps its colours in other sessions, and how a permanent install (via a marketplace) behaves.
+- **Load it:** copy the mod folder into a session's mods folder, `~/.claude/dev-mods/<session id>/catppuccin`. It loads and the colours appear straight away.
+- **Unload it:** deleting that copy unloads the mod and the colours vanish. Tested.
+- **Remove colors** (in the app's appearance settings) clears the colours but leaves the mod loaded, and nothing sets them again. Load the mod again as above to bring them back.
+- **New sessions** show the colours while a session with the mod loaded is still open. A new session on its own does not load the mod.
+- **Not tested:** what happens to the colours when the session that loaded the mod is closed. Expect them to go.
+- **Permanent:** for colours that come back by themselves, install the mod as a plugin (see Install) instead of using a session copy.
 
 ## Install
 
