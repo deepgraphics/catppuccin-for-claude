@@ -17,14 +17,13 @@ Set these under `pluginConfigs` in `~/.claude/settings.json`:
 
 ## Turning it on and off
 
-The mod sets the colours once, when it loads into a session (its `session.start` hook). They show across the whole desktop app, but they belong to the session that loaded the mod and last only while the mod stays loaded.
+The mod sets the colours once, when it loads into a session (its `session.start` hook). The app then stores them, and they show across the whole desktop app, in every session, until you remove them.
 
 - **Load it:** copy the mod folder into a session's mods folder, `~/.claude/dev-mods/<session id>/catppuccin`. It loads and the colours appear straight away.
-- **Unload it:** deleting that copy unloads the mod and the colours vanish. Tested.
-- **Remove colors** (in the app's appearance settings) clears the colours but leaves the mod loaded, and nothing sets them again. Load the mod again as above to bring them back.
-- **New sessions** show the colours while a session with the mod loaded is still open. A new session on its own does not load the mod.
-- **Not tested:** what happens to the colours when the session that loaded the mod is closed. Expect them to go.
-- **Permanent:** for colours that come back by themselves, install the mod as a plugin (see Install) instead of using a session copy.
+- **They persist:** the colours survive restarts, archiving the session that loaded the mod, new blank sessions, and deleting every copy of the mod. After a restart the default colours show for about a second, then the theme returns. Tested.
+- **Remove colors** (in the app's appearance settings) clears the stored colours. They do not come back on a restart or in a new session. Load the mod again as above to bring them back.
+- **Deleting a copy:** this does not reliably remove the colours. It did once, in a live session right after "Remove colors", and did not on a later repeat. The cause is not known.
+- **Permanent:** to avoid depending on a session copy, install the mod as a plugin (see Install).
 
 ## Install
 
