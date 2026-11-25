@@ -22,4 +22,4 @@ Steps:
 
 5. **This skill is an in-session reinit only.** Never suggest restarting the app: a restart is a different mechanism and tests nothing here. If the colours stay default, say it failed, and report what you saw (is there a `.claude-plugin/types/` folder in the copy? it means the engine loaded it; the `bootPlaceholderColors` value in `~/Library/Application Support/Claude/config.json`).
 
-Tested 2026-11-25 (see NOTES.md): unload then load in separate turns worked once; it did not work again after the whole session folder was deleted and recreated.
+Tested twice on 2026-11-25 (see NOTES.md), after "Remove colors": delete the `catppuccin` subfolder in one turn, copy it back in the next turn, colours on. By design one copy stays, in the current session's folder; step 2 removes every other session's copy, so at most one `dev-mods` folder exists.
