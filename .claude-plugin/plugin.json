@@ -1,0 +1,21 @@
+{
+  "name": "catppuccin",
+  "version": "0.2.0",
+  "description": "Catppuccin theme: Latte for light mode, Mocha, Macchiato or Frappé for dark mode, with a choice of accent.",
+  "userConfig": {
+    "dark": {
+      "type": "string",
+      "title": "Dark flavour",
+      "description": "Which Catppuccin flavour to use in dark mode.",
+      "default": "mocha",
+      "options": ["mocha", "macchiato", "frappe"]
+    },
+    "accent": {
+      "type": "string",
+      "title": "Accent colour",
+      "description": "The accent colour, used for links, highlights and code keywords.",
+      "default": "mauve",
+      "options": ["rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach", "yellow", "green", "teal", "sky", "sapphire", "blue", "lavender"]
+    }
+  }
+}
