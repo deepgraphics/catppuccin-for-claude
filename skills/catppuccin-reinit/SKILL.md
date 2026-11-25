@@ -11,14 +11,15 @@ Steps:
 
 2. **Clean up old copies.** In `~/.claude/dev-mods/`, delete every folder except `<SESSION-ID>`, but only if it contains nothing besides a `catppuccin` folder. Skip and report any folder with other contents. List what will be deleted in one line, then delete.
 
-3. **Install a fresh copy.** Copy in only the mod files: `.claude-plugin/plugin.json`, `hooks/`, `LICENSE`. Skip `.git`, `NOTES.md`, `README.md`, `.claude-plugin/types`. Never delete the copy afterwards: unloading a live mod clears the colours, so it must stay for the session's life.
+3. **Unload, in its own turn.** If `~/.claude/dev-mods/<SESSION-ID>/catppuccin` exists, delete only that subfolder (keep the session folder). Load the `plugin-authoring` skill with the Skill tool, then END THE TURN: "Mod unloaded. Send any message and I'll load it." Stop there.
+
+4. **Load, next turn.** Copy in only `.claude-plugin/plugin.json`, `hooks/`, `LICENSE`:
    ```bash
    S=<SESSION-ID>; D=~/.claude/dev-mods/$S/catppuccin; R=/Users/deep/Developer/catppuccin-for-claude
-   rm -rf "$D"; mkdir -p "$D/.claude-plugin"; cp "$R/.claude-plugin/plugin.json" "$D/.claude-plugin/"; cp -R "$R/hooks" "$D/"; cp "$R/LICENSE" "$D/"
+   mkdir -p "$D/.claude-plugin"; cp "$R/.claude-plugin/plugin.json" "$D/.claude-plugin/"; cp -R "$R/hooks" "$D/"; cp "$R/LICENSE" "$D/"
    ```
+   End the turn: "Mod copied; colours should come on when this turn ends." Ask the user to confirm. Never delete the copy afterwards: unloading a live mod clears the colours.
 
-4. **Try the in-session load.** Load the `plugin-authoring` skill with the Skill tool (starts the engine's watch), then end the turn with one line: "Mod copied. If the colours are not on after this turn, restart the app." Do not claim it worked.
+5. **This skill is an in-session reinit only.** Never suggest restarting the app: a restart is a different mechanism and tests nothing here. If the colours stay default, say it failed, and report what you saw (is there a `.claude-plugin/types/` folder in the copy? it means the engine loaded it; the `bootPlaceholderColors` value in `~/Library/Application Support/Claude/config.json`).
 
-5. **Restart is the reliable path.** A copy in the session's `dev-mods` folder loads when the app restarts (tested). The in-session load worked on a first run but NOT after "Remove colors" (tested). After a restart, if still default, check `bootPlaceholderColors` in `~/Library/Application Support/Claude/config.json`.
-
-Tested 2026-11-25 (see NOTES.md in the repo).
+Tested 2026-11-25 (see NOTES.md): unload then load in separate turns worked once; it did not work again after the whole session folder was deleted and recreated.
