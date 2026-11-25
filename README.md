@@ -29,7 +29,7 @@ The mod sets the colours once, when it loads into a session (its `session.start`
 
 ## Install
 
-Run `./install.sh` once. It links the `/catppuccin-reinit` skill into `~/.claude/skills`, so you can type `/catppuccin-reinit` in any session to put the colours back (it copies a fresh mod into that session, deletes old `dev-mods` copies, and loads the mod). It needs a restart of the app to show up in new sessions. The skill expects this repo at `~/Developer/catppuccin-for-claude`.
+Run `./install.sh` once. It links two skills: `/catppuccin-cleanup` deletes the temp `dev-mods` copies after you have quit the app once, and `/catppuccin-reinit` is described next. `/catppuccin-reinit` into `~/.claude/skills`, so you can type `/catppuccin-reinit` in any session to put the colours back (it copies a fresh mod into that session, deletes old `dev-mods` copies, and loads the mod). It needs a restart of the app to show up in new sessions. The skill expects this repo at `~/Developer/catppuccin-for-claude`.
 
 Or copy this folder into your mods folder, or load it with `claude --plugin-dir <this folder>`.
 
