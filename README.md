@@ -19,4 +19,4 @@ Set these under `pluginConfigs` in `~/.claude/settings.json`:
 
 Copy this folder into your mods folder, or load it with `claude --plugin-dir <this folder>`.
 
-Colours are from the [Catppuccin palette](https://github.com/catppuccin/palette) (MIT).
+Licensed under MIT (see `LICENSE`). Colours are from the [Catppuccin palette](https://github.com/catppuccin/palette), also MIT (see `LICENSES/catppuccin.txt`).
