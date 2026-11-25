@@ -20,7 +20,7 @@ Steps:
    ```
    End the turn: "Mod copied; colours should come on when this turn ends." Ask the user to confirm. NEVER delete the `<SESSION-ID>` folder itself, only its `catppuccin` subfolder: after a whole-folder delete, a recreated folder is not loaded again in that session (tested, 4 failures). Never delete the copy afterwards: unloading a live mod clears the colours.
 
-   Then ask the user: "Are the colours on?" If NO, go to step 5. If YES, tell them: "The copy in `dev-mods` must stay while you are in this session; deleting it clears the colours. To remove it later, open a different session and type `/catppuccin-cleanup` there." Do not delete the copy now.
+   Then ask the user: "Are the colours on?" If NO, go to step 5. If YES, tell them: "The copy in `dev-mods` must stay until you have quit and relaunched the app once with the colours on. Deleting it before that resets this session to default (seen 2026-11-25: cleanup from another session reset the session whose copy it deleted). After the relaunch, open a different session and type `/catppuccin-cleanup` there." Do not delete the copy now. This restart comes after the colours are on; never suggest a restart to make them come on (step 5).
 
 5. **The load itself is in-session only.** Never suggest restarting to make the colours come on: a restart loads the copy by a different mechanism and tests nothing. If the colours stay default, say it failed, and report what you saw (is there a `.claude-plugin/types/` folder in the copy? it means the engine loaded it; the `bootPlaceholderColors` value in `~/Library/Application Support/Claude/config.json`).
 
