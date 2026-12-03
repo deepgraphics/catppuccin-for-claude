@@ -3,7 +3,7 @@ name: catppuccin-init
 description: Re-initialize the Catppuccin desktop theme in the current session when the colors are off, and clean up old copies in ~/.claude/dev-mods. Use when the user says the theme/colors are gone, or types /catppuccin-init.
 ---
 
-Source of truth: `/Users/deep/Developer/catppuccin-for-claude` (the mod). Never edit it here.
+Source of truth: `~/Developer/catppuccin-for-claude` (the mod). Never edit it here.
 
 Steps:
 
@@ -15,7 +15,7 @@ Steps:
 
 4. **Load, next turn.** Copy in only `.claude-plugin/plugin.json`, `hooks/`, `LICENSE`:
    ```bash
-   S=<SESSION-ID>; D=~/.claude/dev-mods/$S/catppuccin; R=/Users/deep/Developer/catppuccin-for-claude
+   S=<SESSION-ID>; D=~/.claude/dev-mods/$S/catppuccin; R=~/Developer/catppuccin-for-claude
    mkdir -p "$D/.claude-plugin"; cp "$R/.claude-plugin/plugin.json" "$D/.claude-plugin/"; cp -R "$R/hooks" "$D/"; cp "$R/LICENSE" "$D/"
    ```
    End the turn: "Mod copied; colors should come on when this turn ends." Ask the user to confirm. NEVER delete the `<SESSION-ID>` folder itself, only its `catppuccin` subfolder: after a whole-folder delete, a recreated folder is not loaded again in that session (tested, 4 failures). Never delete the copy afterwards: unloading a live mod clears the colors.
